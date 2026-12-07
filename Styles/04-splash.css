@@ -1,0 +1,297 @@
+.notice {
+    margin: 2rem 6vw 0;
+    padding: 1rem 1.25rem;
+    background: rgba(162, 75, 69, 0.13);
+    border: 1px solid var(--color-accent-wine);
+    border-radius: var(--radius);
+    font-family: var(--body);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-onsurface);
+}
+
+.notice code {
+    background: rgba(0,0,0,0.25);
+    padding: 0.1rem 0.35rem;
+    border-radius: 2px;
+    color: var(--color-accent-gold-bright);
+    font-family: var(--mono);
+    font-size: 0.85em;
+}
+
+@property --splash-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.color-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.color-splash__orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18vmax;
+    height: 18vmax;
+    margin: -9vmax 0 0 -9vmax;
+    border-radius: 50%;
+    opacity: 0;
+    mix-blend-mode: screen;
+    isolation: isolate;
+}
+
+.color-splash__orb::after {
+    content: "";
+    position: absolute;
+    inset: -6vmax;
+    z-index: -1;
+    border-radius: 50%;
+    background: var(--glow-color);
+    filter: blur(3vmax);
+    opacity: 0.9;
+}
+
+.color-splash__orb--left {
+    --glow-color: oklch(0.93 0.045 85);
+    background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 40%),
+    radial-gradient(circle at 78% 82%, rgba(0, 0, 0, 0.14), transparent 55%),
+    linear-gradient(135deg, oklch(0.95 0.03 88), oklch(0.8 0.09 75));
+    transform: translateX(-130vw) scale(0.65);
+}
+
+.color-splash__orb--right {
+    --glow-color: oklch(0.5 0.07 50);
+    background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 40%),
+    radial-gradient(circle at 78% 82%, rgba(0, 0, 0, 0.28), transparent 55%),
+    linear-gradient(135deg, oklch(0.64 0.09 55), oklch(0.4 0.06 40));
+    transform: translateX(130vw) scale(0.65);
+}
+
+.color-splash.is-active .color-splash__orb--left {
+    animation: orb-in-left 2.6s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+.color-splash.is-active .color-splash__orb--right {
+    animation: orb-in-right 2.6s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+@keyframes orb-in-left {
+    0% {
+        transform: translateX(-130vw) scale(0.65);
+        opacity: 1;
+    }
+
+    30% {
+        transform: translateX(0) scale(1.3);
+        opacity: 1;
+    }
+
+    38% {
+        transform: translateX(0) scale(0.4);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0) scale(0.4);
+        opacity: 0;
+    }
+}
+
+@keyframes orb-in-right {
+    0% {
+        transform: translateX(130vw) scale(0.65);
+        opacity: 1;
+    }
+
+    30% {
+        transform: translateX(0) scale(1.3);
+        opacity: 1;
+    }
+
+    38% {
+        transform: translateX(0) scale(0.4);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0) scale(0.4);
+        opacity: 0;
+    }
+}
+
+.color-splash__impact {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6vmax;
+    height: 6vmax;
+    margin: -3vmax 0 0 -3vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95), transparent 70%);
+    opacity: 0;
+    transform: scale(0);
+}
+
+.color-splash.is-active .color-splash__impact { animation: impact-pop 2.6s ease-out forwards; }
+
+@keyframes impact-pop {
+    0%, 27% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    32% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    45% {
+        opacity: 0;
+        transform: scale(2.8);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2.8);
+    }
+}
+
+.color-splash__fill {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 90deg in oklch shorter hue, oklch(0.93 0.045 85), oklch(0.5 0.07 50), oklch(0.93 0.045 85));
+    clip-path: circle(0% at 50% 50%);
+}
+
+.color-splash.is-active .color-splash__fill {
+    animation: fill-expand 2.6s cubic-bezier(0.16, 0.84, 0.24, 1) forwards;
+}
+
+.color-splash__rainbow {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from var(--splash-angle) in oklch longer hue, oklch(0.78 0.19 30), oklch(0.78 0.19 30));
+    clip-path: circle(0% at 50% 50%);
+    opacity: 0;
+}
+
+.color-splash.is-active .color-splash__rainbow {
+    animation: fill-expand 2.6s cubic-bezier(0.16, 0.84, 0.24, 1) forwards,
+    splash-spin 2.6s linear forwards,
+    rainbow-reveal 2.6s ease-in forwards;
+}
+
+@keyframes splash-spin {
+    0% {
+        --splash-angle: 0deg;
+    }
+
+    100% {
+        --splash-angle: 360deg;
+    }
+}
+
+@keyframes rainbow-reveal {
+    0%, 50% {
+        opacity: 0;
+    }
+
+    62% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fill-expand {
+    0%, 29% {
+        clip-path: circle(0% at 50% 50%);
+    }
+
+    38% {
+        clip-path: circle(85% at 50% 50%);
+    }
+
+    50% {
+        clip-path: circle(145% at 50% 50%);
+    }
+
+    100% {
+        clip-path: circle(145% at 50% 50%);
+    }
+}
+
+.color-splash__text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%) scale(0.5) rotate(-6deg);
+    font-family: var(--hand);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 10vw, 6.5rem);
+    letter-spacing: 0.01em;
+    color: #fff;
+    text-shadow: 0 4px 26px rgba(0, 0, 0, 0.35), 0 0 42px rgba(255, 255, 255, 0.65);
+    white-space: nowrap;
+    opacity: 0;
+    z-index: 1;
+}
+
+.color-splash.is-active .color-splash__text {
+    animation: splash-text-pop 2.6s cubic-bezier(0.22, 0.85, 0.28, 1) forwards;
+}
+
+@keyframes splash-text-pop {
+    0%, 38% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) rotate(-8deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15) rotate(3deg);
+    }
+
+    58% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    88% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.08) rotate(0deg);
+    }
+}
+
+.color-splash.is-active { animation: splash-opacity 2.6s ease-in-out forwards; }
+
+@keyframes splash-opacity {
+    0% {
+        opacity: 0;
+    }
+
+    3% {
+        opacity: 1;
+    }
+
+    92% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}

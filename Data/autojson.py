@@ -28,8 +28,8 @@ CREDITS_JSON = DATA_DIR / "credits.json"
 REAL_JSON = DATA_DIR / "real.json"
 SITEMAP = ROOT / "sitemap.xml"
 INDEX_HTML = ROOT / "index.html"
-APP_JS = ROOT / "app.js"
-STYLES_CSS = ROOT / "styles.css"
+SCRIPTS_DIR = ROOT / "Scripts"
+STYLES_DIR = ROOT / "Styles"
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"}
 CONVERTIBLE_EXTS = {".png", ".jpg", ".jpeg"}
@@ -444,8 +444,8 @@ def stamp_versions():
         return False
 
     versions = {
-        "app.js": short_hash([APP_JS]),
-        "styles.css": short_hash([STYLES_CSS]),
+        "scripts": short_hash(list(SCRIPTS_DIR.glob("*.js"))),
+        "styles": short_hash(list(STYLES_DIR.glob("*.css"))),
         "data": short_hash(list(DATA_DIR.glob("*.json"))),
     }
     with open(INDEX_HTML, "r", newline="", encoding="utf-8") as f:
@@ -458,8 +458,8 @@ def stamp_versions():
         return n
 
     found = {
-        "app.js": stamp_url(r'(<script\b[^>]*\bsrc=")(app\.js)(?:\?v=[^"]*)?(")', versions["app.js"]),
-        "styles.css": stamp_url(r'(<link\b[^>]*\bhref=")(styles\.css)(?:\?v=[^"]*)?(")', versions["styles.css"]),
+        "Scripts/*.js": stamp_url(r'(<script\b[^>]*\bsrc=")(Scripts/[\w.-]+\.js)(?:\?v=[^"]*)?(")', versions["scripts"]),
+        "Styles/*.css": stamp_url(r'(<link\b[^>]*\bhref=")(Styles/[\w.-]+\.css)(?:\?v=[^"]*)?(")', versions["styles"]),
         "Data preloads": stamp_url(r'(<link\b[^>]*\bhref=")(Data/[\w.-]+\.json)(?:\?v=[^"]*)?(")', versions["data"]),
     }
     new_html, n_meta = re.subn(r'(<meta\s+name="data-version"\s+content=")[^"]*(")',
@@ -472,7 +472,7 @@ def stamp_versions():
         with open(INDEX_HTML, "w", newline="", encoding="utf-8") as f:
             f.write(new_html)
     print("index.html versions " + ("stamped!" if changed else "already current."))
-    print(f"  app.js: {versions['app.js']}  |  styles.css: {versions['styles.css']}  |  data: {versions['data']}")
+    print(f"  scripts: {versions['scripts']}  |  styles: {versions['styles']}  |  data: {versions['data']}")
     if missing:
         print(f"  Heads up - couldn't find in index.html: {', '.join(missing)}")
     return changed
